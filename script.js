@@ -44,9 +44,8 @@ addTaskButton.addEventListener("click", (e) => {
   // lastly call display todo method
 });
 
-displayTodo();
-
 // Add code below this comment to do the following:
+displayTodo();
 // 1. when the page loads, call displayTodo() method
 
 // This method is already in place for you.
@@ -69,14 +68,23 @@ function displayTodo() {
 }
 
 function deleteTodo(ind) {
+  const todo = localStorage.getItem("todo");
+  todoArray = JSON.parse("todo");
+
+  todoArray.spice(ind, 1);
+
+  localStorage.setItem("todo", JSON.stringify(todoArray));
+
   // call the todo and let it equal localstorage.getitem("todo")
   // assign the todoArray equal to JSON.parse(todo)
   // use the todoArray and use the splice method on the ind and pass in 1 as well.
   // set the todo in local storage and use the JSON.stringify(todoArray)
   // call the display todo method
+  displayTodo();
 }
 
 function edit(ind) {
+    saveInd.value = ind;
   // set the saveInd.value equal to the ind
   // call the todo and let it equal localstorage.getitem("todo")
   // assign the todoArray equal to JSON.parse(todo)
