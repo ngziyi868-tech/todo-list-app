@@ -17,7 +17,7 @@ addTaskButton.addEventListener("click", (e) => {
   e.preventDefault(); // This prevents the page from reloading.
   // start by setting a variable named todo to equal localstorage.getitem("todo")
   // Add code below this line
-  let todo = localStorage.getitem("todo");
+  let todo = localStorage.getItem("todo");
   // check if todo is null, if it is set todoArray = []
   // else set todoArray to JSON.parse() your variable passed into the parse method.
   if (todo === null) {
@@ -69,9 +69,9 @@ function displayTodo() {
 
 function deleteTodo(ind) {
   const todo = localStorage.getItem("todo");
-  todoArray = JSON.parse("todo");
+  todoArray = JSON.parse(todo);
 
-  todoArray.spice(ind, 1);
+  todoArray.splice(ind, 1);
 
   localStorage.setItem("todo", JSON.stringify(todoArray));
 
@@ -84,7 +84,13 @@ function deleteTodo(ind) {
 }
 
 function edit(ind) {
-    saveInd.value = ind;
+  saveInd.value = ind;
+  const todo = localStorage.getItem("todo");
+  todoArray = JSON.parse(todo);
+  text.value = todoArray[ind];
+
+  addTaskButton.style.display = "none";
+  saveTaskButton.style.display = "block";
   // set the saveInd.value equal to the ind
   // call the todo and let it equal localstorage.getitem("todo")
   // assign the todoArray equal to JSON.parse(todo)
@@ -96,12 +102,23 @@ function edit(ind) {
 saveTaskButton.addEventListener("click", () => {
   // this is the challenge for this project
   // in this part you will need to add the following:
+  const todo = localStorage.getItem("todo");
+  todoArray = JSON.parse(todo);
+
   // 1. call the todo and let it equal localstorage.getitem("todo")
   // 2. assign the todoArray equal to JSON.parse(todo)
   // then finish out the rest of the following instructions:
+  let id = saveInd.value;
+  todoArray[id] = text.value
+  addTaskButton.style.display = "block";
+  saveTaskButton.style.display = "none";
+  text.value = "";
+  localStorage.setItem("todo", JSON.stringify(todoArray));
+
   // 1. let id be the same as your saveInd.value
   // 2. switch the add and save displays to block and none respectively.
   // 3. set text value to empty
   // 4. and use the localstorage method setItem, pass in todo and stringify the array.
   // 5. display todo method called.
+  displayTodo();
 });
