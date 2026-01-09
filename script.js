@@ -8,34 +8,43 @@ const saveInd = document.getElementById("saveIndex");
 // Challenge: Try and using your addTaskButton with a "keydown" eventlistener
 // and create a way to use the enter key to submit a new list item.
 text.addEventListener("keydown", (e) => {
-    if(e.key === "Enter") {
-        addTaskButton.click();
-    }
-
+  if (e.key === "Enter") {
+    addTaskButton.click();
+  }
 });
 
 addTaskButton.addEventListener("click", (e) => {
   e.preventDefault(); // This prevents the page from reloading.
   // start by setting a variable named todo to equal localstorage.getitem("todo")
   // Add code below this line
-let todo = localStorage.getitem("todo");
+  let todo = localStorage.getitem("todo");
   // check if todo is null, if it is set todoArray = []
   // else set todoArray to JSON.parse() your variable passed into the parse method.
-if (todo === null) {
+  if (todo === null) {
     todoArray = [];
-} else {
+  } else {
     todoArray = JSON.parse(todo);
-}
+  }
   // check if text.value is empty, alert that the input is empty and return
-if(text.ariaValueMax.trim()===""){
-    alert("Try again")
-}
+  if (text.value.trim() === "") {
+    alert("Try again");
+    return;
+  }
+
+  todoArray.push(text.value);
+  text.value = "";
+
+  localStorage.setItem("todo", JSON.stringify(todoArray));
+
+  displayTodo();
   // now that you've parsed the value, push the text.value to the todoArray.
   // set the text.value to an empty string.
   // get the localstorage method and use the setItem and pass in todo
   // and pass in JSON.stringify(todoArray).
   // lastly call display todo method
 });
+
+displayTodo();
 
 // Add code below this comment to do the following:
 // 1. when the page loads, call displayTodo() method
